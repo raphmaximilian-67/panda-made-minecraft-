@@ -53,12 +53,16 @@ class Hero():
     def move_to(self, angle):
         if self.mode:
             self.just_move(angle)
+        else:
+            self.try_move(angle)
 
     def changeMode(self):
         if self.mode:
             self.mode = False
+            print("visible mode")
         else:
             self.mode = True
+            print("invisible mode")
             
     def check_dir(self, angle):
         if angle >= 0 and angle <= 20:
@@ -104,7 +108,6 @@ class Hero():
         if self.mode and self.hero.getZ() > 1:
             self.hero.setZ(self.hero.getZ() - 1)
     
-
     def try_move(self, angle):
         pos = self.look_at(angle)
         if self.land.isEmpty(pos):

@@ -29,8 +29,8 @@ class Mapmanager():
             self.block.setPos(position)
             self.color = self.getColor(int(position[2]))
             self.block.setColor(self.color)
+            self.block.setTag("at", str(position))
             self.block.reparentTo(self.land)
-
 
     def clear(self):
         self.land.removeNode()
@@ -64,7 +64,7 @@ class Mapmanager():
         x, y, z = pos
         z = 1
         while not self.isEmpty((x, y, z)):
-             z +=1
+             z += 1
         return (x, y, z)
 
     def buildBlock(self, pos):
